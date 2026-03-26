@@ -1,0 +1,38 @@
+#version: '3.8'
+
+services:
+  main:
+    container_name: main
+    build:
+      context: .
+    env_file:
+      - .development.env
+    volumes:
+      - .:/app
+      - /app/node_modules
+     # - ./static:/app/dist/static   # ← добавляем том для статики
+    ports:
+      - 5000:5000
+      - 9229:9229
+    command: npm run start:dev
+    depends_on:
+      - postgres
+    restart: always
+  postgres:
+    container_name: postgres
+    image: postgres:12
+    # env_file:
+    #   - .development.env
+    environment:
+       POSTGRES_PASSWORD: root
+       POSTGRES_DB: nest-cours
+       POSTGRES_USER: postgres
+       PG_DATA: /var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  pgdata:
