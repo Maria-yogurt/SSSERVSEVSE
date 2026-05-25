@@ -29,7 +29,7 @@ services:
        POSTGRES_USER: postgres
        PG_DATA: /var/lib/postgresql/data
     ports:
-      - 7432:5432
+      - 6432:5432
     volumes:
       - pgdata:/var/lib/postgresql/data
     restart: always
