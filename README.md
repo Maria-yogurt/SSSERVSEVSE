@@ -6,5 +6,5 @@ docker compose build
 docker compose up
 
 
-#ЧТОБЫ ВСЕ УДАЛИТЬ
+#ЧТОБЫ ВСЕ УДАЛИТЬ РОНЯЕМ!!
 docker compose down
